@@ -1,6 +1,7 @@
 name: KoolChatFilter
 main: eu.koolfreedom.KoolChatFilter
 version: ${buildVersion}
+load: POSTWORLD
 description: Simple chat filter plugin
 authors:
   - "gamingto12"

@@ -5,6 +5,7 @@ import eu.koolfreedom.banning.PunishmentType;
 import eu.koolfreedom.command.KoolCommand;
 import eu.koolfreedom.command.annotation.CommandParameters;
 import eu.koolfreedom.utilities.FLog;
+import eu.koolfreedom.utilities.FUtil;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Formatter;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
@@ -98,6 +99,8 @@ public class PermBanCommand extends KoolCommand
             msg(sender, "<green>Permanently banned <player>: <reason>",
                     Placeholder.unparsed("player", targetName),
                     Placeholder.unparsed("reason", reason));
+            FUtil.staffAction(sender, "Permanently banned <player>",
+                    Placeholder.unparsed("player", targetName));
             return true;
         }
 

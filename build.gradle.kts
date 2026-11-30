@@ -1,5 +1,5 @@
-import java.util.*
 import java.text.SimpleDateFormat
+import java.util.*
 
 plugins {
     id("java")
@@ -24,14 +24,12 @@ dependencies {
     // Paper API
     compileOnly("io.papermc.paper:paper-api:26.3.build.+")
 
-    // Utilities
-    implementation("org.apache.commons:commons-lang3:3.18.0")
-    implementation("org.projectlombok:lombok:1.18.42")
-    annotationProcessor("org.projectlombok:lombok:1.18.42")
+    implementation("org.xerial:sqlite-jdbc:3.50.3.0")
+    compileOnly("org.projectlombok:lombok:1.18.46")
+    annotationProcessor("org.projectlombok:lombok:1.18.46")
     implementation("org.reflections:reflections:0.10.2")
 
-    // Misc
-    implementation("org.xerial:sqlite-jdbc:3.50.2.0")
+    // Metrics
     implementation("org.bstats:bstats-bukkit:3.0.2")
     implementation("org.bstats:bstats-base:3.0.2")
 }
@@ -57,7 +55,6 @@ val buildDate: String   = SimpleDateFormat("M/dd/yyyy 'at' h:mm:ss aa zzz").form
 val buildVersion: String = version.toString()
 
 tasks {
-    // Update build.properties with build information
     processResources {
         inputs.property("buildAuthor",  buildAuthor)
         inputs.property("buildNumber",  buildNumber)
@@ -80,13 +77,34 @@ tasks {
         duplicatesStrategy = DuplicatesStrategy.EXCLUDE
     }
 
+    jar {
+        enabled = false
+    }
+
     shadowJar {
-        archiveFileName.set("KoolChatFilter-${project.version}.jar")
+        archiveFileName.set("KoolChatFilter.jar")
 
         mergeServiceFiles()
+        relocate("org.bstats", "eu.koolfreedom.libs.bstats")
         relocate("org.reflections", "eu.koolfreedom.libs.reflections")
         relocate("javassist", "eu.koolfreedom.libs.javassist")
-        relocate("org.bstats", "eu.koolfreedom.libs.bstats")
+
+        exclude(
+            "org/sqlite/native/FreeBSD/**",
+            "org/sqlite/native/Linux-Android/**",
+            "org/sqlite/native/Linux-Musl/**",
+            "org/sqlite/native/Mac/**",
+            "org/sqlite/native/Windows/aarch64/**",
+            "org/sqlite/native/Windows/armv7/**",
+            "org/sqlite/native/Windows/x86/**",
+            "org/sqlite/native/Linux/arm/**",
+            "org/sqlite/native/Linux/armv6/**",
+            "org/sqlite/native/Linux/armv7/**",
+            "org/sqlite/native/Linux/ppc64/**",
+            "org/sqlite/native/Linux/riscv64/**",
+            "org/sqlite/native/Linux/x86/**"
+        )
+
         finalizedBy("incrementBuildNumber")
     }
 
